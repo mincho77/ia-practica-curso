@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA práctica para tu trabajo · Curso en vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16324F;--blue:#2F6FED;--teal:#16A6A1;--honey:#F4B942;--cloud:#F8FAFC;--line:#16324F1c;--mut:#4a647c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--cloud);line-height:1.55;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+svg{display:block}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:64px 0}
+h2{font-size:clamp(30px,5.6vw,46px);line-height:1.06;font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:1.8px;color:var(--teal);margin-bottom:14px}
+.kick:before{content:"";width:22px;height:3px;border-radius:2px;background:var(--honey)}
+.lead{font-size:clamp(17px,2.4vw,20px);color:var(--mut);max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:800;font-size:17px;text-decoration:none;border-radius:16px;padding:17px 26px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--honey);color:var(--ink);box-shadow:0 10px 26px #f4b94266}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 10px 26px #2f6fed40}
+.btn svg{width:20px;height:20px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:44px 0 56px;background:
+ radial-gradient(520px 320px at 92% 8%,#2f6fed22,transparent 70%),
+ radial-gradient(480px 300px at 0% 70%,#16a6a122,transparent 70%),var(--cloud)}
+.hero .grid{display:grid;gap:34px;align-items:center}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:1.5px;padding:9px 16px;border-radius:30px}
+.hero h1{font-size:clamp(46px,11vw,92px);line-height:.96;font-weight:800;letter-spacing:-2.5px;margin:20px 0 20px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--honey) 62%,var(--honey) 92%,transparent 92%)}
+.hero p.sub{font-size:clamp(18px,2.6vw,22px);color:var(--mut);max-width:520px}
+.hero p.sub b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:26px;font-size:15px;font-weight:700;color:var(--ink)}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;color:var(--teal)}
+
+/* DEMO */
+.demo{background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 24px 60px #16324f1f}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cloud);border-radius:16px;padding:5px}
+.tab{font:inherit;font-weight:800;font-size:14.5px;border:0;background:transparent;color:var(--mut);padding:12px 8px;border-radius:12px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tab:focus-visible{outline:3px solid var(--honey)}
+.chat{padding:18px 4px 4px;min-height:340px}
+.who{font-size:11.5px;font-weight:800;letter-spacing:1.3px;color:var(--mut);margin:0 0 6px 4px}
+.bub{border-radius:18px;padding:14px 16px;font-size:15.5px;line-height:1.5}
+.bub.me{background:#e8f0ff;color:#12305f;border-bottom-left-radius:6px;margin-bottom:14px}
+.bub.ia{background:var(--cloud);border:1px solid var(--line);border-bottom-left-radius:6px;margin-bottom:12px}
+.verdict{display:flex;align-items:flex-start;gap:10px;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14.5px}
+.verdict svg{width:22px;height:22px;flex:none;margin-top:1px}
+.verdict.bad{background:#fff3e0;color:#8a4b00}
+.verdict.good{background:#e4f6f5;color:#0b6f6b}
+.pane[hidden]{display:none}
+.pane{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fine{font-size:12.5px;color:var(--mut);margin-top:12px;text-align:center}
+
+/* DOLOR */
+.pain{display:grid;gap:16px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.ico{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:#e4f6f5;color:var(--teal);margin-bottom:14px}
+.ico svg{width:26px;height:26px}
+.card b{display:block;font-size:20px;margin-bottom:4px}
+.card p{color:var(--mut);font-size:16px}
+.turn{margin-top:30px;font-size:clamp(20px,3vw,26px);font-weight:800;max-width:720px;line-height:1.25}
+.turn span{color:var(--blue)}
+
+/* RUTA */
+.route{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tl{position:relative;margin-top:34px;padding-left:64px;display:grid;gap:22px;max-width:640px}
+.tl:before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--line)}
+.tl .fill{position:absolute;left:23px;top:8px;width:3px;border-radius:2px;background:linear-gradient(var(--teal),var(--blue));height:0;transition:height .3s}
+.st{position:relative;background:var(--cloud);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.st i{position:absolute;left:-64px;top:14px;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;color:#fff;background:var(--ink);box-shadow:0 0 0 6px #fff}
+.st:nth-child(odd) i{background:var(--blue)}.st:nth-child(3) i{background:var(--teal)}
+.st b{font-size:19px;display:block}
+.st span{color:var(--mut);font-size:16px}
+
+/* SESIONES */
+.ses{display:grid;gap:18px;margin-top:30px}
+.sesc{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.sesc header{padding:18px 24px;color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center;letter-spacing:.5px}
+.sesc:nth-child(1) header{background:var(--blue)}.sesc:nth-child(2) header{background:var(--ink)}
+.sesc header span{font-size:14px;font-weight:700;opacity:.9}
+.sesc ul{list-style:none;padding:12px 24px 18px}
+.sesc li{padding:12px 0 12px 32px;position:relative;font-size:16.5px;border-bottom:1px dashed var(--line)}
+.sesc li:last-child{border:0}
+.sesc li:before{content:"";position:absolute;left:0;top:15px;width:18px;height:18px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A6A1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>") center/contain no-repeat}
+
+/* BENTO */
+.take{background:var(--ink);color:#fff}
+.take h2{color:#fff}.take .lead{color:#c5d5e6}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.bt{border-radius:24px;padding:84px 22px 22px;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.bt .ico{position:absolute;left:20px;top:20px;margin:0;background:#ffffff1f;color:#fff}
+.bt b{font-size:20px;line-height:1.15;display:block;margin-bottom:4px}
+.bt span{font-size:15px;opacity:.88}
+.bt.big{grid-column:1/-1;min-height:210px;background:linear-gradient(135deg,var(--blue),#1c4fc0)}
+.bt.big b{font-size:clamp(26px,5vw,36px);letter-spacing:-.5px}
+.bt.b2{background:#ffffff14;border:1px solid #ffffff26}
+.bt.b3{background:var(--teal);color:#06302e}.bt.b3 .ico{background:#ffffff40;color:#06302e}
+.bt.b4{background:#ffffff14;border:1px solid #ffffff26;grid-column:1/-1}
+.bt.b5{grid-column:1/-1;background:var(--honey);color:var(--ink)}.bt.b5 .ico{background:#16324f1a;color:var(--ink)}
+
+/* FACILITADORES */
+.team{display:grid;gap:14px;margin-top:28px}
+.pp{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.av{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;background:linear-gradient(135deg,var(--blue),var(--teal))}
+.pp b{font-size:19px;display:block}.pp span{color:var(--mut);font-size:15.5px}
+
+/* PRECIO */
+.prices{display:grid;gap:16px;margin-top:30px}
+.pr{background:#fff;border:2px solid var(--line);border-radius:26px;padding:26px 26px 24px;position:relative}
+.pr small{display:block;font-size:12.5px;font-weight:800;letter-spacing:1.5px;color:var(--teal)}
+.pr strong{display:block;font-size:clamp(50px,9vw,64px);font-weight:800;letter-spacing:-2px;line-height:1.05;margin:6px 0 2px}
+.pr span{color:var(--mut);font-size:16px}
+.pr.hot{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 22px 50px #2f6fed40}
+.pr.hot small{color:var(--honey)}.pr.hot span{color:#dbe6ff}
+.flag{position:absolute;right:18px;top:-14px;background:var(--honey);color:var(--ink)!important;font-weight:800;font-size:12px!important;letter-spacing:1px;padding:7px 13px;border-radius:20px}
+.seats{margin-top:22px;background:var(--cloud);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.seats .row{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:16px;flex-wrap:wrap}
+.dots{display:flex;gap:8px;margin-top:12px}
+.dots i{flex:1;height:12px;border-radius:6px;background:#16324f14}
+.dots i.t{background:var(--blue)}
+.plazo{margin-top:8px;color:var(--mut);font-size:14.5px}
+.hours{margin-top:16px;background:#e4f6f5;border-radius:16px;padding:16px 18px;font-weight:700}
+.note{margin-top:14px;color:var(--mut);font-size:15px}
+
+.when{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.when .lead{margin:0 auto 24px}.when .kick{justify-content:center}
+
+details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:12px;max-width:760px}
+summary{cursor:pointer;font-weight:800;font-size:17.5px;padding:19px 22px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:26px;line-height:1;color:var(--blue)}
+details[open] summary:after{content:"–"}
+details p{padding:0 22px 20px;color:var(--mut);font-size:16.5px}
+
+.final{background:linear-gradient(135deg,var(--blue),#1c4fc0);color:#fff;text-align:center}
+.final h2{color:#fff;max-width:760px;margin:0 auto 12px}
+.final p{color:#dbe6ff;font-size:19px;margin:0 auto 26px;max-width:560px}
+footer{padding:26px 0 8px;text-align:center;color:#5d7389;font-size:13.5px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#ffffffee;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:11px 16px calc(11px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;justify-content:center}
+.bar .t{font-size:14.5px;font-weight:800;line-height:1.2}
+.bar .t small{display:block;color:#5d7389;font-weight:600}
+.bar .btn{padding:13px 20px;font-size:16px;white-space:nowrap}
+
+@media(min-width:760px){
+ .hero .grid{grid-template-columns:1.05fr .95fr;gap:48px}
+ .pain{grid-template-columns:repeat(3,1fr)}
+ .ses{grid-template-columns:1fr 1fr}
+ .prices{grid-template-columns:1fr 1fr}
+ .bento{grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(170px,auto)}
+ .bt.big{grid-column:span 4;grid-row:span 2;min-height:360px}
+ .bt.b2{grid-column:span 2}.bt.b3{grid-column:span 2}.bt.b4{grid-column:span 3}.bt.b5{grid-column:span 3}
+ .team{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="w grid">
+    <div>
+      <span class="tag">CURSO EN VIVO · POR TEAMS</span>
+      <h1>IA práctica para <em>tu trabajo</em></h1>
+      <p class="sub">En dos sesiones aprendes a usar la IA como tu <b>compañero de apoyo del día a día</b>: con tus propias tareas, a tu medida y con criterio para comprobar lo que te responde.</p>
+      <div class="cta">
+        <a class="btn pri js-wa" href="#" data-msg="Hola, quiero mi cupo en el curso *IA práctica para tu trabajo*">Quiero mi cupo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#precio">Ver precio</a>
+      </div>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 horas en vivo</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>Solo 10 cupos</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Por Microsoft Teams</span>
+      </div>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="tabs" role="tablist" aria-label="Comparar pedidos">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Pedido flojo</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Pedido a tu medida</button>
+      </div>
+      <div class="chat">
+        <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1">
+          <p class="who">TÚ ESCRIBES</p>
+          <div class="bub me">Hazme un correo para un cliente.</div>
+          <p class="who">LA IA RESPONDE</p>
+          <div class="bub ia">Estimado cliente: espero que se encuentre muy bien. Me permito escribirle para informarle sobre un asunto de su interés…</div>
+          <div class="verdict bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Genérico y sin contexto. Tienes que reescribirlo.</div>
+        </div>
+        <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+          <p class="who">TÚ ESCRIBES</p>
+          <div class="bub me">Soy contadora independiente. Escribe un correo de 5 líneas, cordial pero firme, para un cliente con un pago atrasado de 30 días. Propón dos fechas de pago y no lo acuses.</div>
+          <p class="who">LA IA RESPONDE</p>
+          <div class="bub ia">Hola Andrés: te escribo por el pago pendiente de noviembre. Sé que el cierre de año es movido; ¿te funciona pagarlo el 10 o el 15 de diciembre?…</div>
+          <div class="verdict good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Con tono, formato y propuesta. Casi listo para enviar.</div>
+        </div>
+      </div>
+      <p class="fine">Ejemplo ilustrativo con datos ficticios.</p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="w">
+    <span class="kick rv">¿TE SUENA?</span>
+    <h2 class="rv">¿Te preocupa que la IA te reemplace? Hazla tu aliada.</h2>
+    <div class="pain">
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01"/></svg></div><b>Todos hablan de IA y tú no sabes qué es</b><p>Escuchas de ella en todas partes, pero nadie te explicó cómo funciona, sin tecnicismos.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div><b>No sabes cómo pedirle las cosas</b><p>Abres el chat, escribes algo vago y la respuesta no sirve.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><b>No sabes si es cierto</b><p>Suena convincente, pero un dato inventado te puede costar caro.</p></div>
+    </div>
+    <p class="turn rv">La IA no viene a reemplazarte: <span>viene a complementarte.</span> Aquí aprendes a usarla como aliada, con tus propias tareas y comprobando lo que te responde.</p>
+  </div>
+</section>
+
+<section class="route">
+  <div class="w">
+    <span class="kick rv">LA RUTA</span>
+    <h2 class="rv">Cinco pasos que repites con cualquier tema</h2>
+    <p class="lead rv">Una forma de trabajar con documentos que puedes usar mañana mismo, con una herramienta gratuita de Google para preguntarle a tus archivos.</p>
+    <div class="tl" id="tl">
+      <div class="fill" id="fill"></div>
+      <div class="st rv"><i>1</i><b>Cargar</b><span>Reúnes tus fuentes, un cuaderno por tema.</span></div>
+      <div class="st rv"><i>2</i><b>Entender</b><span>Preguntas al documento y compruebas cada cita.</span></div>
+      <div class="st rv"><i>3</i><b>Ordenar</b><span>Lo conviertes en mapa, tabla o resumen.</span></div>
+      <div class="st rv"><i>4</i><b>Ponerte a prueba</b><span>Tarjetas y preguntas; vuelves a la fuente si fallas.</span></div>
+      <div class="st rv"><i>5</i><b>Explicar</b><span>Lo cuentas sencillo a otra persona.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <span class="kick rv">QUÉ HARÁS</span>
+    <h2 class="rv">Dos sesiones, cero relleno</h2>
+    <p class="lead rv">Cada sesión dura 2 horas y 30 minutos, con pausa. Mirar, hacer juntos, practicar y guardar lo que sirva.</p>
+    <div class="ses">
+      <div class="sesc rv"><header>SESIÓN 1 <span>2 h 30 min</span></header><ul>
+        <li>Tu primer chat con IA, bien hecho</li>
+        <li>De un pedido flojo a uno que funciona</li>
+        <li>Privacidad: qué sí y qué no pegar</li>
+        <li>Cómo verificar lo que te responde</li>
+        <li>Dos ejercicios con tareas reales</li>
+      </ul></div>
+      <div class="sesc rv"><header>SESIÓN 2 <span>2 h 30 min</span></header><ul>
+        <li>Preguntarle a tus documentos y comprobar cada cita</li>
+        <li>Revisar un presupuesto con Excel y cazar el error</li>
+        <li>Comunicar mejor e ideas visuales</li>
+        <li>Automatizar sin programar, explicado fácil</li>
+        <li>Taller: arma tu kit personal de apoyo y tu plan de 30 días</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="take">
+  <div class="w">
+    <span class="kick rv" style="color:var(--honey)">TE LLEVAS</span>
+    <h2 class="rv">Sales con cosas que sí usas</h2>
+    <div class="bento">
+      <div class="bt big rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div><b>Tu kit personal de apoyo</b><span>Cinco ayudas hechas a la medida de lo que haces cada día. Las armas tú, con tus propias tareas, en el taller.</span></div>
+      <div class="bt b2 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></div><b>Criterio para comprobar</b><span>Usas la IA con confianza porque sabes dónde verificar lo que te dice.</span></div>
+      <div class="bt b3 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><b>Plan de 30 días</b><span>Dos tareas para probar solo, con ruta clara.</span></div>
+      <div class="bt b4 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div><b>Material en PDF</b><span>Para repasar con calma cuando quieras.</span></div>
+      <div class="bt b5 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div><b>Grupo de WhatsApp</b><span>Resuelves dudas después de las sesiones.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <span class="kick rv">QUIÉNES TE ACOMPAÑAN</span>
+    <h2 class="rv">Dos facilitadores en vivo</h2>
+    <p class="lead rv">Mientras uno guía, el otro te ayuda a resolver. Nadie se queda atrás.</p>
+    <div class="team">
+      <!-- Cuando haya foto y 2 líneas de trayectoria, reemplazar .av por una imagen y ampliar el texto -->
+      <div class="pp rv"><div class="av">MO</div><div><b>Mauricio Otálvaro</b><span>Facilitador del curso</span></div></div>
+      <div class="pp rv"><div class="av">DV</div><div><b>Daniel Vanegas</b><span>Facilitador del curso</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="precio" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="w">
+    <span class="kick rv">INVERSIÓN</span>
+    <h2 class="rv">Precio de piloto</h2>
+    <p class="lead rv">Estamos abriendo la primera edición, por eso el precio es más bajo que el de las próximas.</p>
+    <div class="prices">
+      <div class="pr hot rv"><span class="flag">PRIMEROS 5 CUPOS</span><small>PRONTO PAGO</small><strong>$100.000</strong><span>COP por persona</span></div>
+      <div class="pr rv"><small>PRECIO PILOTO</small><strong>$120.000</strong><span>COP por persona</span></div>
+    </div>
+    <div class="seats rv">
+      <div class="row"><span id="seatsTxt">10 cupos disponibles</span><span id="seatsOf">de 10</span></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="plazo" id="plazo"></p>
+    </div>
+    <p class="hours rv">Son 5 horas en vivo con dos facilitadores: unos $24.000 por hora al precio piloto.</p>
+    <p class="note rv">Incluye las dos sesiones, tu kit personal de apoyo, el material en PDF, el plan de 30 días y el grupo de WhatsApp. Si no se llega al mínimo de 6 personas, se reprograma o se devuelve tu dinero completo.</p>
+  </div>
+</section>
+
+<section class="when">
+  <div class="w">
+    <span class="kick rv">FECHAS</span>
+    <h2 class="rv">Las fechas las eliges tú</h2>
+    <p class="lead rv">Queremos terminar antes de las novenas. Vota en 30 segundos qué días y horario te sirven y fijamos el curso con lo que elija la mayoría.</p>
+    <a class="btn blue js-encuesta" href="#">Votar fechas y horario <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <span class="kick rv">PREGUNTAS</span>
+    <h2 class="rv">Lo que más nos preguntan</h2>
+    <details><summary>¿Necesito saber de tecnología?</summary><p>No. Todo se hace paso a paso en el navegador, sin programar ni instalar nada raro.</p></details>
+    <details><summary>¿Qué necesito para participar?</summary><p>Un computador con internet, una cuenta de Gmail y el enlace de Teams que te enviamos antes. También una tarea real de tu trabajo para practicar, sin datos de clientes ni información confidencial.</p></details>
+    <details><summary>¿Es seguro para mis datos?</summary><p>No te pedimos subir nada confidencial. Practicamos con documentos ficticios o públicos y aprendes qué cuidar cuando uses la IA por tu cuenta.</p></details>
+    <details><summary>¿Sirve para mi profesión?</summary><p>Si escribes, revisas, resumes o preparas información en tu trabajo, sí. Cuéntanos a qué te dedicas y te decimos cómo lo aplicarías.</p></details>
+    <details><summary>¿Cómo reservo y pago?</summary><p>Pulsa «Quiero mi cupo», te respondemos por WhatsApp con el medio de pago y confirmamos tu cupo al recibir el comprobante.</p></details>
+    <details><summary>¿Y si no puedo asistir a una sesión?</summary><p>Escríbenos con anticipación y vemos cómo ponerte al día. Si se graba una sesión, solo será con el consentimiento de todo el grupo.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="w">
+    <h2>Arranca el año con la IA trabajando para ti</h2>
+    <p>Grupo pequeño, ejemplos reales y dos facilitadores acompañándote.</p>
+    <a class="btn pri js-wa" href="#" data-msg="Hola, quiero mi cupo en el curso *IA práctica para tu trabajo*">Reservar mi cupo por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<footer class="w">IA práctica para tu trabajo · Curso piloto · Valores en pesos colombianos (COP)</footer>
+
+<div class="bar">
+  <div class="t">Desde $100.000<small id="barSeats">Solo 10 cupos</small></div>
+  <a class="btn pri js-wa" href="#" data-msg="Hola, quiero mi cupo en el curso *IA práctica para tu trabajo*">Quiero mi cupo</a>
+</div>
+
+<script>
+// ===== CONFIGURACIÓN: actualiza estos datos cuando cambien =====
+var WA_NUMERO = "573217224562";
+var URL_ENCUESTA = "https://mincho77.github.io/ia-practica-curso/encuesta/";
+var CUPOS_TOTAL = 10;
+var CUPOS_TOMADOS = 0;       // sube este número solo cuando de verdad se inscriba alguien
+var PRONTO_PAGO_HASTA = "";  // texto real, por ejemplo "hasta el 9 de diciembre". Déjalo vacío si no hay plazo.
+// ===============================================================
+document.querySelectorAll(".js-wa").forEach(function(a){
+  a.href="https://wa.me/"+WA_NUMERO+"?text="+encodeURIComponent(a.getAttribute("data-msg"));
+});
+document.querySelectorAll(".js-encuesta").forEach(function(a){
+  a.href=URL_ENCUESTA||("https://wa.me/"+WA_NUMERO+"?text="+encodeURIComponent("Hola, quiero votar las fechas y el horario del curso *IA práctica para tu trabajo*"));
+});
+// cupos reales
+(function(){
+  var libres=Math.max(CUPOS_TOTAL-CUPOS_TOMADOS,0), d=document.getElementById("dots");
+  for(var i=0;i<CUPOS_TOTAL;i++){var e=document.createElement("i");if(i<CUPOS_TOMADOS)e.className="t";d.appendChild(e)}
+  var txt=libres===0?"Cupos agotados":(libres===1?"Queda 1 cupo":(CUPOS_TOMADOS?"Quedan "+libres+" cupos":libres+" cupos disponibles"));
+  document.getElementById("seatsTxt").textContent=txt;
+  document.getElementById("seatsOf").textContent="de "+CUPOS_TOTAL;
+  document.getElementById("barSeats").textContent=libres===0?"Cupos agotados":(CUPOS_TOMADOS?"Quedan "+libres+" de "+CUPOS_TOTAL+" cupos":"Solo "+CUPOS_TOTAL+" cupos");
+  document.getElementById("plazo").textContent=PRONTO_PAGO_HASTA?"Precio de pronto pago "+PRONTO_PAGO_HASTA+" o hasta agotar los primeros 5 cupos.":"El precio de pronto pago aplica a los primeros 5 cupos.";
+})();
+// demo: pedido flojo vs con método
+(function(){
+  var t=[document.getElementById("t1"),document.getElementById("t2")],p=[document.getElementById("p1"),document.getElementById("p2")];
+  function sel(i){t.forEach(function(b,k){b.setAttribute("aria-selected",k===i);p[k].hidden=k!==i})}
+  var parado=false;
+  t.forEach(function(b,i){b.addEventListener("click",function(){parado=true;sel(i)})});
+  var n=0,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(!reduce)setInterval(function(){if(parado)return;n=1-n;sel(n)},4500);
+})();
+// aparición al bajar + línea de la ruta
+(function(){
+  var els=document.querySelectorAll(".rv");
+  function fill(){
+    var tl=document.getElementById("tl"),f=document.getElementById("fill");
+    var s=tl.querySelectorAll(".st.on");if(!s.length){f.style.height="0";return}
+    var last=s[s.length-1];f.style.height=(last.offsetTop+24)+"px";
+  }
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("on")});fill();return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target);fill()}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

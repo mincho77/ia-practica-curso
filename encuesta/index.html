@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuesta de fechas · IA práctica para tu trabajo</title>
+<style>
+:root{--ink:#16324F;--blue:#2F6FED;--teal:#16A6A1;--honey:#F4B942;--cloud:#F8FAFC;--line:#16324F22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cloud);line-height:1.45;padding-bottom:110px}
+.w{max-width:620px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:30px 0 34px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-110px;top:-110px;width:300px;height:300px;border-radius:50%;background:var(--blue);opacity:.5}
+header .w{position:relative}
+.tag{display:inline-block;background:var(--honey);color:var(--ink);font-weight:900;font-size:12.5px;letter-spacing:1.3px;padding:8px 14px;border-radius:30px}
+h1{font-size:clamp(32px,9vw,46px);line-height:1.02;font-weight:900;letter-spacing:-1px;margin:16px 0 10px}
+h1 span{color:var(--honey)}
+header p{color:#d3e0ee;font-size:17.5px}
+.time{margin-top:14px;font-size:14.5px;font-weight:700;color:var(--honey)}
+.q{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin-top:18px}
+.q h2{font-size:21px;font-weight:900;line-height:1.2;margin-bottom:4px}
+.q h2 i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--teal);color:#fff;font-size:16px;margin-right:9px;vertical-align:2px}
+.q .hint{color:#5d7389;font-size:15px;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt>span{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:15px 16px;font-size:17px;font-weight:700;background:var(--cloud);transition:.12s}
+.opt>span:before{content:"";flex:none;width:24px;height:24px;border-radius:8px;border:2px solid #16324f55;background:#fff}
+.opt.r>span:before{border-radius:50%}
+.opt input:checked + span{border-color:var(--blue);background:#e8f0ff}
+.opt input:checked + span:before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 5px #fff}
+.opt input:focus-visible + span{outline:3px solid var(--honey)}
+.opt small{display:block;font-weight:600;color:#5d7389;font-size:14px}
+.opt .tx{display:block}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;color:var(--ink);background:var(--cloud)}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff}
+textarea{min-height:84px;resize:vertical}
+label.f{display:block;font-weight:800;font-size:15.5px;margin:12px 0 6px}
+.err{display:none;color:#b3261e;font-weight:700;font-size:15px;margin-top:12px}
+.send{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #16324f14;z-index:10}
+.send .in{max-width:620px;margin:0 auto}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:18px;border:0;border-radius:16px;padding:17px;background:#25D366;color:#073b1a;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;border:2px solid var(--line);color:var(--ink);font-size:15.5px;padding:12px;margin-top:8px}
+.small{text-align:center;color:#5d7389;font-size:13.5px;margin-top:8px}
+.gracias{display:none;text-align:center;padding:30px 0}
+.gracias h2{font-size:30px;font-weight:900;margin-bottom:10px}
+pre{white-space:pre-wrap;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;font:15.5px/1.5 inherit;margin:18px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <span class="tag">ENCUESTA RÁPIDA</span>
+    <h1>¿Cuándo arrancamos <span>el curso?</span></h1>
+    <p>IA práctica para tu trabajo: 2 sesiones en vivo por Teams. Queremos terminar antes de las novenas, así que decidimos con lo que más personas puedan.</p>
+    <div class="time"><svg style="vertical-align:-3px;margin-right:6px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4B942" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Toma 30 segundos</div>
+  </div>
+</header>
+
+<main class="w" id="form">
+  <div class="q">
+    <h2><i>1</i>¿Te interesa el curso?</h2>
+    <div class="opts">
+      <label class="opt r"><input type="radio" name="interes" value="Sí, quiero mi cupo"><span>Sí, quiero mi cupo</span></label>
+      <label class="opt r"><input type="radio" name="interes" value="Quizás, quiero más información"><span>Quizás, quiero más información</span></label>
+      <label class="opt r"><input type="radio" name="interes" value="Por ahora no"><span>Por ahora no</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <h2><i>2</i>¿Qué fechas te sirven?</h2>
+    <p class="hint">Marca todas las que puedas. Cada opción son dos sesiones, con una semana de diferencia.</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="fechas" value="Lun 7 y lun 14 de dic"><span><span class="tx">Lun 7 y lun 14<small>de diciembre</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="fechas" value="Mié 9 y mié 16 de dic"><span><span class="tx">Mié 9 y mié 16<small>de diciembre</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="fechas" value="Jue 10 y jue 17 de dic"><span><span class="tx">Jue 10 y jue 17<small>de diciembre</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="fechas" value="Vie 11 y vie 18 de dic"><span><span class="tx">Vie 11 y vie 18<small>de diciembre</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="fechas" value="Sáb 12 y sáb 19 de dic"><span><span class="tx">Sáb 12 y sáb 19<small>de diciembre</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="fechas" value="Ninguna me sirve" id="ninguna"><span>Ninguna me sirve</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <h2><i>3</i>¿Qué horario prefieres?</h2>
+    <p class="hint">Cada sesión dura 2 horas y 30 minutos.</p>
+    <div class="opts">
+      <label class="opt r"><input type="radio" name="horario" value="Entre semana 6:30 p. m. a 9:00 p. m."><span><span class="tx">Entre semana<small>6:30 p. m. a 9:00 p. m.</small></span></span></label>
+      <label class="opt r"><input type="radio" name="horario" value="Entre semana 7:00 p. m. a 9:30 p. m."><span><span class="tx">Entre semana<small>7:00 p. m. a 9:30 p. m.</small></span></span></label>
+      <label class="opt r"><input type="radio" name="horario" value="Sábado 8:30 a. m. a 11:00 a. m."><span><span class="tx">Sábado en la mañana<small>8:30 a. m. a 11:00 a. m.</small></span></span></label>
+      <label class="opt r"><input type="radio" name="horario" value="Sábado 2:00 p. m. a 4:30 p. m."><span><span class="tx">Sábado en la tarde<small>2:00 p. m. a 4:30 p. m.</small></span></span></label>
+      <label class="opt r"><input type="radio" name="horario" value="No puedo en ninguno"><span>No puedo en ninguno</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <h2><i>4</i>Cuéntanos de ti</h2>
+    <label class="f" for="nombre">Tu nombre</label>
+    <input type="text" id="nombre" autocomplete="given-name" placeholder="Ej. Laura">
+    <label class="f" for="oficio">¿A qué te dedicas? (opcional)</label>
+    <input type="text" id="oficio" placeholder="Ej. contadora, docente, independiente">
+    <label class="f" for="meta">¿Qué te gustaría resolver con IA en tu trabajo? (opcional)</label>
+    <textarea id="meta" placeholder="Ej. responder correos más rápido"></textarea>
+  </div>
+  <p class="small" style="margin-top:16px">No escribas datos de clientes ni información confidencial.</p>
+</main>
+
+<section class="w gracias" id="gracias">
+  <h2>¡Casi listo!</h2>
+  <p>Se abrió WhatsApp con tus respuestas ya escritas. <b>Solo falta pulsar «Enviar»</b> allá. Si no se abrió, copia el texto y envíalo en el chat.</p>
+  <pre id="resumen"></pre>
+  <button class="btn alt" id="copiar" type="button">Copiar mis respuestas</button>
+  <button class="btn alt" id="volver" type="button">Editar mis respuestas</button>
+</section>
+
+<div class="send" id="barra">
+  <div class="in">
+    <div class="err" id="err"></div>
+    <a class="btn" id="enviar" href="#">Enviar mis respuestas por WhatsApp</a>
+  </div>
+</div>
+
+<script>
+// ===== CONFIGURACIÓN: llena este dato antes de enviar =====
+var WA_NUMERO = "573217224562"; // WhatsApp con indicativo y sin signos. Ejemplo: 573001234567
+// ==========================================================
+function $(s){return document.querySelector(s)}
+function vals(n){return [].map.call(document.querySelectorAll('input[name="'+n+'"]:checked'),function(e){return e.value})}
+// "Ninguna me sirve" excluye las demás fechas
+document.querySelectorAll('input[name="fechas"]').forEach(function(c){
+  c.addEventListener("change",function(){
+    if(!c.checked) return;
+    if(c.id==="ninguna"){document.querySelectorAll('input[name="fechas"]').forEach(function(o){if(o!==c)o.checked=false})}
+    else{$("#ninguna").checked=false}
+  });
+});
+function armar(){
+  var i=vals("interes")[0], f=vals("fechas"), h=vals("horario")[0];
+  var n=$("#nombre").value.trim(), o=$("#oficio").value.trim(), m=$("#meta").value.trim();
+  var falta=[];
+  if(!i) falta.push("si te interesa");
+  if(!f.length) falta.push("las fechas");
+  if(!h) falta.push("el horario");
+  if(!n) falta.push("tu nombre");
+  if(falta.length) return {error:"Falta: "+falta.join(", ")+"."};
+  var t="Hola, soy "+n+". Respondí la encuesta del curso *IA práctica para tu trabajo*:\n"
+   +"• Interés: "+i+"\n• Fechas que me sirven: "+f.join("; ")+"\n• Horario: "+h;
+  if(o) t+="\n• Me dedico a: "+o;
+  if(m) t+="\n• Quiero resolver: "+m;
+  return {texto:t};
+}
+$("#enviar").addEventListener("click",function(e){
+  e.preventDefault();
+  var r=armar(), err=$("#err");
+  if(r.error){err.textContent=r.error;err.style.display="block";return}
+  err.style.display="none";
+  $("#resumen").textContent=r.texto;
+  $("#form").style.display="none";$("#barra").style.display="none";$("#gracias").style.display="block";
+  window.scrollTo(0,0);
+  var url="https://wa.me/"+WA_NUMERO+"?text="+encodeURIComponent(r.texto);
+  var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+});
+$("#copiar").addEventListener("click",function(){
+  var b=this,t=$("#resumen").textContent;
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent="¡Copiado!"},function(){b.textContent="Selecciona el texto y cópialo"})}
+  catch(e){b.textContent="Selecciona el texto y cópialo"}
+});
+$("#volver").addEventListener("click",function(){
+  $("#gracias").style.display="none";$("#form").style.display="block";$("#barra").style.display="block";
+});
+</script>
+</body>
+</html>
